@@ -3,6 +3,9 @@ backend:
   name: github
   repo: NormanMoon/personal_website
   branch: main
+  # Login runs through this site's own functions (netlify/functions/auth.js + callback.js).
+  base_url: https://personal-website-jnbv.netlify.app
+  auth_endpoint: api/auth
   commit_messages:
     create: "add {{collection}}: {{slug}}"
     update: "edit {{collection}}: {{slug}}"
