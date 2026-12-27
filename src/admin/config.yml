@@ -1,0 +1,127 @@
+# Decap CMS: the editor at /admin. Saves posts and uploads into this git repo.
+backend:
+  name: github
+  repo: NormanMoon/personal_website
+  branch: main
+  commit_messages:
+    create: "add {{collection}}: {{slug}}"
+    update: "edit {{collection}}: {{slug}}"
+    delete: "remove {{collection}}: {{slug}}"
+    uploadMedia: "upload {{path}}"
+    deleteMedia: "delete {{path}}"
+
+# When running `npm run cms` locally, edits go straight to your files instead of GitHub.
+local_backend: true
+
+media_folder: src/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Site words
+        file: src/_data/site.json
+        fields:
+          - { label: Site name, name: title, widget: string, hint: "Shown at the top of every page and in the browser tab." }
+          - { label: Tagline, name: tagline, widget: string, required: false, hint: "The line under the site name." }
+          - { label: Welcome message, name: welcome, widget: markdown, required: false, hint: "Shown on the menu page under your latest posts." }
+          - { label: Footer, name: footer, widget: string, required: false, hint: "Bottom of every page, before the last-updated date." }
+
+  - name: blog
+    label: Blog
+    label_singular: Blog post
+    folder: src/posts/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: "h:mm A", format: "YYYY-MM-DDTHH:mm:ss", hint: "Defaults to right now. The time sets the order of same-day posts." }
+      - { label: Topics, name: topics, widget: list, required: false, hint: "Comma separated, e.g. tech, life, music" }
+      - { label: Post, name: body, widget: markdown }
+
+  - name: music
+    label: Music
+    label_singular: Song / album
+    folder: src/posts/music
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: "h:mm A", format: "YYYY-MM-DDTHH:mm:ss", hint: "Defaults to right now. The time sets the order of same-day posts." }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - { label: MP3 file, name: mp3, widget: file, required: false, hint: "Upload an .mp3 to play it right on the page." }
+      - label: Streaming links
+        name: links
+        widget: object
+        required: false
+        hint: "Fill in only the ones you have."
+        fields:
+          - { label: Spotify, name: spotify, widget: string, required: false }
+          - { label: Apple Music, name: apple, widget: string, required: false }
+          - { label: Bandcamp, name: bandcamp, widget: string, required: false }
+          - { label: SoundCloud, name: soundcloud, widget: string, required: false }
+          - { label: YouTube, name: youtube_music, widget: string, required: false }
+          - { label: Other, name: other, widget: string, required: false }
+      - { label: Notes, name: body, widget: markdown, required: false }
+
+  - name: videos
+    label: Videos
+    label_singular: Video
+    folder: src/posts/videos
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: "h:mm A", format: "YYYY-MM-DDTHH:mm:ss", hint: "Defaults to right now. The time sets the order of same-day posts." }
+      - { label: YouTube link, name: youtube, widget: string, required: false, hint: "Paste any YouTube link, e.g. https://youtu.be/..." }
+      - { label: MP4 file, name: mp4, widget: file, required: false, hint: "For short clips. Long videos are better on YouTube (keeps the site fast and free)." }
+      - { label: Notes, name: body, widget: markdown, required: false }
+
+  - name: tech
+    label: Tech projects
+    label_singular: Tech project
+    folder: src/posts/tech
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: "h:mm A", format: "YYYY-MM-DDTHH:mm:ss", hint: "Defaults to right now. The time sets the order of same-day posts." }
+      - { label: Status, name: status, widget: select, options: ["in progress", "done", "on hold", "abandoned"], default: "in progress" }
+      - { label: One-line summary, name: summary, widget: string, required: false, hint: "What is it, in a sentence?" }
+      - { label: Built with, name: built_with, widget: string, required: false, hint: "e.g. python, raspberry pi, react" }
+      - { label: GitHub link, name: github, widget: string, required: false }
+      - { label: Live demo link, name: demo, widget: string, required: false }
+      - { label: Other link, name: other_link, widget: string, required: false }
+      - label: Screenshots
+        name: images
+        widget: list
+        required: false
+        field: { label: Image, name: image, widget: image }
+      - { label: Writeup, name: body, widget: markdown, required: false, hint: "How it works, what went wrong, what you learned." }
+
+  - name: art
+    label: Art
+    label_singular: Art piece
+    folder: src/posts/art
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: "h:mm A", format: "YYYY-MM-DDTHH:mm:ss", hint: "Defaults to right now. The time sets the order of same-day posts." }
+      - label: Images
+        name: images
+        widget: list
+        field: { label: Image, name: image, widget: image }
+      - { label: Notes, name: body, widget: markdown, required: false }

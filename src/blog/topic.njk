@@ -1,0 +1,18 @@
+---
+layout: base.njk
+tab: blog
+pagination:
+  data: collections.blogTopics
+  size: 1
+  alias: topic
+permalink: "/blog/topic/{{ topic | slugify }}/"
+eleventyComputed:
+  title: "#{{ topic }}"
+---
+<h2>blog posts tagged #{{ topic }}</h2>
+{%- for p in collections.blog | withTopic(topic) %}
+{%- set d = p.data %}{% set url = p.url %}{% set date = p.date %}{% set body = p.content %}
+{% include "entry.njk" %}
+{%- if not loop.last %}<hr>{% endif %}
+{%- endfor %}
+<p><a href="/blog/">&larr; all blog posts</a></p>

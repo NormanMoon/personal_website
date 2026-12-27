@@ -1,0 +1,47 @@
+{#- Expects: d (post data), url, date, body. Used on tab pages and each post's own page. -#}
+<div class="post">
+  <h3><a href="{{ url }}">{{ d.title }}</a></h3>
+  <p class="meta">{{ date | ymd }}
+    {%- if d.status %} &middot; status: {{ d.status }}{% endif %}
+    {%- if d.topics and d.topics.length %} &middot; {% for t in d.topics %}{% set tn = t | trim | lower %}<a href="/blog/topic/{{ tn | slugify }}/">#{{ tn }}</a>{% if not loop.last %} {% endif %}{% endfor %}{% endif %}
+  </p>
+  {%- if d.summary %}
+  <p><i>{{ d.summary }}</i></p>
+  {%- endif %}
+  {%- if d.built_with %}
+  <p class="links">built with: {{ d.built_with }}</p>
+  {%- endif %}
+  {%- if d.github or d.demo or d.other_link %}
+  <p class="links">links:
+    {%- if d.github %} [<a href="{{ d.github }}">github</a>]{% endif %}
+    {%- if d.demo %} [<a href="{{ d.demo }}">try it</a>]{% endif %}
+    {%- if d.other_link %} [<a href="{{ d.other_link }}">more</a>]{% endif %}
+  </p>
+  {%- endif %}
+
+  {%- if d.youtube and (d.youtube | youtubeId) %}
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ d.youtube | youtubeId }}" title="{{ d.title }}" allowfullscreen loading="lazy"></iframe></div>
+  {%- endif %}
+  {%- if d.mp4 %}
+  <video controls preload="metadata" src="{{ d.mp4 }}"></video>
+  {%- endif %}
+
+  {%- if d.cover %}
+  <img src="{{ d.cover }}" alt="{{ d.title }} cover" class="cover">
+  {%- endif %}
+  {%- if d.mp3 %}
+  <audio controls preload="none" src="{{ d.mp3 }}"></audio>
+  {%- endif %}
+  {%- if d.links %}
+  {%- set names = [["spotify","spotify"],["apple","apple music"],["bandcamp","bandcamp"],["soundcloud","soundcloud"],["youtube_music","youtube"],["other","other"]] %}
+  <p class="links">listen on:
+  {%- for n in names %}{% if d.links[n[0]] %} [<a href="{{ d.links[n[0]] }}">{{ n[1] }}</a>]{% endif %}{% endfor %}
+  </p>
+  {%- endif %}
+
+  {%- for img in d.images %}
+  <a href="{{ img }}"><img src="{{ img }}" alt="{{ d.title }}"></a>
+  {%- endfor %}
+
+  {{ body | safe }}
+</div>

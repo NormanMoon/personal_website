@@ -1,0 +1,13 @@
+---
+layout: base.njk
+tab: menu
+---
+<h2>latest</h2>
+<ul class="latest">
+{%- for p in collections.posts | head(15) %}
+  <li><span class="meta">{{ p.date | ymd }} [{{ p.data.type }}]</span> <a href="{{ p.url }}">{{ p.data.title }}</a></li>
+{%- else %}
+  <li>nothing here yet.</li>
+{%- endfor %}
+</ul>
+<div class="welcome">{{ site.welcome | md | safe }}</div>

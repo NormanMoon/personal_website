@@ -1,0 +1,13 @@
+---
+layout: base.njk
+tab: music
+title: music
+---
+<h2>music</h2>
+{%- for p in collections.music %}
+{%- set d = p.data %}{% set url = p.url %}{% set date = p.date %}{% set body = p.content %}
+{% include "entry.njk" %}
+{%- if not loop.last %}<hr>{% endif %}
+{%- else %}
+<p>nothing here yet.</p>
+{%- endfor %}

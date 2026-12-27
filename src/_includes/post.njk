@@ -1,0 +1,7 @@
+---
+layout: base.njk
+---
+{%- set d = { title: title, youtube: youtube, mp4: mp4, cover: cover, mp3: mp3, links: links, images: images, status: status, summary: summary, built_with: built_with, github: github, demo: demo, other_link: other_link, topics: topics } %}
+{%- set url = page.url %}{% set date = page.date %}{% set body = content %}
+{% include "entry.njk" %}
+<p><a href="/{{ type }}/">&larr; all {{ type }}</a></p>

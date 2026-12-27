@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} - {% endif %}{{ site.title }}</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <h1><a href="/">{{ site.title }}</a></h1>
+  <p>{{ site.tagline }}</p>
+</header>
+<div class="wrap">
+<nav>
+  {%- set groups = [
+    ["", [["menu","/","menu"]]],
+    ["creative", [["art","/art/","art"],["music","/music/","music"],["videos","/videos/","videos"]]],
+    ["tech", [["tech","/tech/","projects"]]],
+    ["writing", [["blog","/blog/","blog"]]]
+  ] %}
+  {%- for g in groups %}
+  <div class="group">
+    {%- if g[0] %}<span class="heading">{{ g[0] }}</span>{% endif %}
+    {%- for t in g[1] %}
+    <a href="{{ t[1] }}"{% if (tab or type) == t[0] %} class="here"{% endif %}>{{ t[2] }}</a>
+    {%- endfor %}
+  </div>
+  {%- endfor %}
+</nav>
+<main>
+{{ content | safe }}
+</main>
+</div>
+<footer>
+  <hr>
+  {{ site.footer }}{% if collections.posts.length %} &middot; last updated {{ collections.posts[0].date | ymd }}{% endif %}
+</footer>
+</body>
+</html>
